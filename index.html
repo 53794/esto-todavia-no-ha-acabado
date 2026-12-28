@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esto todavía no ha acabado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- PASEK POSTĘPU -->
+<div class="reading-progress">
+    <div class="reading-progress-bar" id="readingProgress"></div>
+</div>
+
+<!-- EKRAN POWITALNY -->
+<div class="intro-screen" id="introScreen">
+    <div class="intro-content">
+        <p class="intro-small">UNA HISTORIA QUE CONTINÚA...</p>
+        <h1>Esto todavía<br>no ha acabado</h1>
+        <div class="intro-line"></div>
+        <p class="intro-description">
+            Nie każda historia musi mieć ostatnią stronę.
+        </p>
+        <button class="intro-button" onclick="enterWebsite()">
+            Wejdź dalej <span>→</span>
+        </button>
+    </div>
+</div>
+
+<!-- NAWIGACJA -->
+<nav class="navbar" id="top">
+    <a href="#top" class="nav-logo">ETNA</a>
+
+    <div class="nav-links">
+        <a href="#memories">Wspomnienia</a>
+        <a href="#timeline">Oś czasu</a>
+        <a href="#letters">Listy</a>
+        <a href="#dreams">Marzenia</a>
+        <a href="#gallery">Galeria</a>
+    </div>
+
+    <button class="settings-toggle" onclick="toggleSettings()">
+        ⚙ Ustawienia
+    </button>
+</nav>
+
+<main>
+
+    <!-- POWITANIE -->
+    <header class="hero reveal">
+        <p class="intro-small">PEWNE HISTORIE TRWAJĄ DALEJ</p>
+
+        <h1>Esto todavía no ha acabado</h1>
+
+        <p>
+            To nie jest zakończona historia.
+            To miejsce na wszystko, co jeszcze przed nami.
+        </p>
+
+        <a href="#memories" class="main-button">
+            Odkryj stronę ↓
+        </a>
+    </header>
+
+    <!-- WSPOMNIENIA -->
+    <section class="section reveal" id="memories">
+        <h2>Miejsce na wspomnienia</h2>
+
+        <p class="section-intro">
+            Każda historia składa się z małych momentów.
+            Tutaj znajdzie się miejsce na te, które warto zachować.
+        </p>
+
+        <div class="memory-card">
+            <div class="memory-symbol">✦</div>
+            <h3>Jeszcze przed nami</h3>
+            <p>
+                To miejsce czeka na prawdziwe chwile,
+                zdjęcia i historie.
+            </p>
+        </div>
+    </section>
+
+    <!-- OŚ CZASU -->
+    <section class="section reveal" id="timeline">
+        <h2>Nasza oś czasu</h2>
+
+        <p class="section-intro">
+            Miejsce na daty, wydarzenia i momenty,
+            które kiedyś będą miały znaczenie.
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>✦</span>
+                <h3>Początek</h3>
+                <p>Miejsce na pierwszy ważny moment.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>✦</span>
+                <h3>Kolejny rozdział</h3>
+                <p>Miejsce na wydarzenie z przyszłości.</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>✦</span>
+                <h3>To, co nadejdzie</h3>
+                <p>Ta historia nadal się tworzy.</p>
+            </div>
+        </div>
+
+        <div class="timeline-editor">
+            <h3>Dodaj nowy moment</h3>
+
+            <input type="text" id="eventTitle"
+                placeholder="Tytuł wydarzenia">
+
+            <input type="date" id="eventDate">
+
+            <textarea id="eventDescription"
+                placeholder="Opisz ten moment..."></textarea>
+
+            <button onclick="addTimelineEvent()">
+                + Dodaj do osi czasu
+            </button>
+        </div>
+
+        <div id="customTimeline" class="custom-timeline"></div>
+    </section>
+
+    <!-- LISTY -->
+    <section class="section reveal" id="letters">
+        <h2>Listy i wiadomości</h2>
+
+        <p class="section-intro">
+            Niektóre słowa najlepiej zostawić na później.
+        </p>
+
+        <div class="envelope">
+            <button class="envelope-button" onclick="openEnvelope()">
+                ✉ Otwórz tę wiadomość
+            </button>
+
+            <div class="envelope-letter" id="envelopeLetter">
+                <h3>Na pewien wyjątkowy moment...</h3>
+
+                <p>
+                    Niektóre rzeczy trudno powiedzieć od razu.
+                    Dlatego zostawiam tutaj kilka słów,
+                    które możesz przeczytać wtedy, kiedy będziesz chciała.
+                </p>
+
+                <p>
+                    Ta strona nie jest skończoną historią.
+                    To dopiero miejsce na wszystko,
+                    co może jeszcze nadejść.
+                </p>
+
+                <p>— Esto todavía no ha acabado</p>
+            </div>
+        </div>
+
+        <div class="future-letter">
+            <h3>List do przyszłości</h3>
+
+            <p>
+                Nie wiem, co dokładnie przyniesie przyszłość.
+                Nie wszystko da się zaplanować ani przewidzieć.
+                Ale mam nadzieję, że kiedyś wrócimy do tego miejsca
+                i znajdziemy tu wiele powodów do uśmiechu.
+            </p>
+        </div>
+    </section>
+
+    <!-- OTWÓRZ KIEDY -->
+    <section class="section reveal" id="open-when">
+        <h2>Otwórz, kiedy...</h2>
+
+        <p class="section-intro">
+            Niektóre wiadomości najlepiej przeczytać
+            w odpowiednim momencie.
+        </p>
+
+        <div class="envelopes-grid">
+
+            <div class="when-card">
+                <div class="when-icon">☾</div>
+                <h3>Masz gorszy dzień</h3>
+                <button onclick="showWhenMessage(0)">
+                    Otwórz kopertę
+                </button>
+                <p class="when-message" id="whenMessage0">
+                    Jeden trudniejszy dzień nie przekreśla
+                    wszystkich dobrych rzeczy, które jeszcze przed Tobą.
+                    Nie musisz mieć zawsze wszystkiego poukładanego.
+                </p>
+            </div>
+
+            <div class="when-card">
+                <div class="when-icon">✦</div>
+                <h3>Potrzebujesz uśmiechu</h3>
+                <button onclick="showWhenMessage(1)">
+                    Otwórz kopertę
+                </button>
+                <p class="when-message" id="whenMessage1">
+                    Świat jest pełen drobnych rzeczy,
+                    które potrafią poprawić nawet zwyczajny dzień.
+                    Rozejrzyj się za jedną z nich.
+                </p>
+            </div>
+
+            <div class="when-card">
+                <div class="when-icon">♡</div>
+                <h3>Chcesz przeczytać coś miłego</h3>
+                <button onclick="showWhenMessage(2)">
+                    Otwórz kopertę
+                </button>
+                <p class="when-message" id="whenMessage2">
+                    Zasługujesz na dobre słowa, spokojne chwile
+                    i ludzi, przy których możesz być sobą.
+                </p>
+            </div>
+
+            <div class="when-card">
+                <div class="when-icon">∞</div>
+                <h3>Jesteś ciekawa przyszłości</h3>
+                <button onclick="showWhenMessage(3)">
+                    Otwórz kopertę
+                </button>
+                <p class="when-message" id="whenMessage3">
+                    Nie wszystko musi być już zaplanowane.
+                    Niektóre piękne rzeczy dopiero czekają na swój moment.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MARZENIA -->
+    <section class="section reveal" id="dreams">
+        <h2>Nasze marzenia</h2>
+
+        <p class="section-intro">
+            Miejsce na pomysły, plany i rzeczy,
+            które kiedyś mogą się wydarzyć.
+        </p>
+
+        <div class="dreams-grid">
+            <div class="dream-card">
+                <span>☾</span>
+                <h3>Małe przygody</h3>
+                <p>Miejsce na przyszłe pomysły.</p>
+            </div>
+
+            <div class="dream-card">
+                <span>✦</span>
+                <h3>Nowe miejsca</h3>
+                <p>Miejsce na podróże i odkrycia.</p>
+            </div>
+
+            <div class="dream-card">
+                <span>♡</span>
+                <h3>Piękne chwile</h3>
+                <p>Miejsce na rzeczy warte zapamiętania.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="section reveal" id="gallery">
+        <h2>Małe miejsca na wielkie chwile</h2>
+
+        <p class="section-intro">
+            Na razie są puste.
+            Kiedyś mogą wypełnić się prawdziwymi momentami.
+        </p>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item placeholder">
+                <div>
+                    <span>✦</span>
+                    <p>Pierwsze zdjęcie</p>
+                </div>
+            </div>
+
+            <div class="gallery-item placeholder">
+                <div>
+                    <span>☾</span>
+                    <p>Chwila, którą warto zachować</p>
+                </div>
+            </div>
+
+            <div class="gallery-item placeholder">
+                <div>
+                    <span>♡</span>
+                    <p>Miejsce na kolejne wspomnienie</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="photo-controls">
+            <label for="photoUpload" class="photo-button">
+                + Dodaj zdjęcia
+            </label>
+
+            <input type="file" id="photoUpload"
+                accept="image/*" multiple hidden>
+        </div>
+
+        <p class="small-note">
+            Dodane zdjęcia zapisują się w tej przeglądarce.
+        </p>
+    </section>
+
+    <!-- LICZNIK -->
+    <section class="section reveal" id="counter">
+        <h2>Czas przed nami</h2>
+
+        <p class="section-intro">
+            Nie ustawiamy jeszcze żadnej daty.
+            To miejsce czeka na właściwy moment.
+        </p>
+
+        <div class="counter-card">
+            <div class="counter-number">∞</div>
+            <p>Wszystko, co jeszcze przed nami.</p>
+        </div>
+    </section>
+
+    <!-- UKRYTA WIADOMOŚĆ -->
+    <section class="section reveal" id="secret">
+        <h2>Mała tajemnica</h2>
+
+        <button class="main-button" onclick="revealSecret()">
+            Odkryj wiadomość
+        </button>
+
+        <p id="secretMessage" class="secret-message">
+            Czasami najpiękniejsze rzeczy zaczynają się
+            od zupełnie zwyczajnych chwil.
+        </p>
+    </section>
+
+    <!-- URODZINY -->
+    <section class="section reveal" id="birthday">
+        <h2>Na wyjątkowy dzień</h2>
+
+        <p class="section-intro">
+            Ten mały prezent czeka na odpowiedni moment.
+        </p>
+
+        <button class="gift-button" onclick="openGift()">
+            🎁 Otwórz prezent
+        </button>
+
+        <div id="birthdayMessage" class="birthday-message">
+            <h3>Wszystkiego najlepszego!</h3>
+
+            <p>
+                Życzę Ci mnóstwa pięknych chwil,
+                powodów do uśmiechu i spełnienia marzeń.
+                Niech ten dzień będzie naprawdę wyjątkowy.
+            </p>
+        </div>
+    </section>
+
+    <!-- USTAWIENIA -->
+    <section class="settings-panel" id="settingsPanel">
+        <h2>Personalizacja strony</h2>
+
+        <label for="titleSetting">Główny tytuł</label>
+        <input id="titleSetting" type="text"
+            placeholder="Esto todavía no ha acabado">
+
+        <label for="subtitleSetting">Tekst powitalny</label>
+        <textarea id="subtitleSetting"
+            placeholder="Wpisz własny tekst..."></textarea>
+
+        <label for="themeSetting">Motyw kolorystyczny</label>
+        <select id="themeSetting">
+            <option value="burgundy">Burgundowy</option>
+            <option value="midnight">Nocny granat</option>
+            <option value="darkred">Ciemna czerwień</option>
+        </select>
+
+        <button onclick="saveSettings()">Zapisz ustawienia</button>
+        <button onclick="resetSettings()">Przywróć domyślne</button>
+    </section>
+
+</main>
+
+<!-- STOPKA -->
+<footer class="footer">
+    <p>Esto todavía no ha acabado</p>
+    <span>Una historia que continúa...</span>
+</footer>
+
+<!-- POWRÓT NA GÓRĘ -->
+<button id="backToTop" class="back-to-top"
+    onclick="scrollToTop()">↑</button>
+
+<script>
+
+/* EKRAN POWITALNY */
+
+function enterWebsite() {
+    document.getElementById("introScreen").classList.add("hidden");
+}
+
+
+/* LIST */
+
+function openEnvelope() {
+    document.getElementById("envelopeLetter")
+        .classList.toggle("open");
+}
+
+
+/* OTWÓRZ KIEDY */
+
+function showWhenMessage(number) {
+    const message = document.getElementById("whenMessage" + number);
+    message.classList.toggle("visible");
+}
+
+
+/* UKRYTA WIADOMOŚĆ */
+
+function revealSecret() {
+    document.getElementById("secretMessage")
+        .classList.toggle("visible");
+}
+
+
+/* URODZINY */
+
+function openGift() {
+    document.getElementById("birthdayMessage")
+        .classList.toggle("visible");
+}
+
+
+/* GALERIA ZDJĘĆ */
+
+const photoUpload = document.getElementById("photoUpload");
+const galleryGrid = document.getElementById("galleryGrid");
+
+function getSavedPhotos() {
+    return JSON.parse(
+        localStorage.getItem("savedPhotos") || "[]"
+    );
+}
+
+function renderGallery() {
+    galleryGrid.innerHTML = "";
+
+    const photos = getSavedPhotos();
+
+    if (photos.length === 0) {
+        galleryGrid.innerHTML = `
+            <div class="gallery-item placeholder">
+                <div><span>✦</span><p>Pierwsze zdjęcie</p></div>
+            </div>
+            <div class="gallery-item placeholder">
+                <div><span>☾</span><p>Chwila, którą warto zachować</p></div>
+            </div>
+            <div class="gallery-item placeholder">
+                <div><span>♡</span><p>Miejsce na kolejne wspomnienie</p></div>
+            </div>
+        `;
+        return;
+    }
+
+    photos.forEach(function(imageURL, index) {
+        const card = document.createElement("div");
+        card.className = "gallery-item photo-card";
+
+        const image = document.createElement("img");
+        image.src = imageURL;
+        image.alt = "Dodane zdjęcie";
+        image.className = "gallery-photo";
+
+        const remove = document.createElement("button");
+        remove.className = "delete-photo";
+        remove.textContent = "Usuń";
+
+        remove.addEventListener("click", function() {
+            if (!confirm("Czy na pewno usunąć to zdjęcie?")) return;
+
+            const updated = getSavedPhotos();
+            updated.splice(index, 1);
+
+            localStorage.setItem(
+                "savedPhotos",
+                JSON.stringify(updated)
+            );
+
+            renderGallery();
+        });
+
+        card.appendChild(image);
+        card.appendChild(remove);
+        galleryGrid.appendChild(card);
+    });
+}
+
+photoUpload.addEventListener("change", function() {
+    const files = Array.from(this.files);
+    const photos = getSavedPhotos();
+
+    files.forEach(function(file) {
+        if (!file.type.startsWith("image/")) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            const updated = getSavedPhotos();
+            updated.push(reader.result);
+
+            try {
+                localStorage.setItem(
+                    "savedPhotos",
+                    JSON.stringify(updated)
+                );
+
+                renderGallery();
+            } catch(error) {
+                alert("Brak miejsca na zapisanie zdjęcia. Spróbuj z mniejszym plikiem.");
+            }
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+    this.value = "";
+});
+
+renderGallery();
+
+
+/* OŚ CZASU */
+
+function getTimelineEvents() {
+    return JSON.parse(
+        localStorage.getItem("timelineEvents") || "[]"
+    );
+}
+
+function renderTimeline() {
+    const container = document.getElementById("customTimeline");
+    const events = getTimelineEvents();
+
+    container.innerHTML = "";
+
+    events.forEach(function(event, index) {
+        const card = document.createElement("article");
+        card.className = "custom-event";
+
+        const title = document.createElement("h3");
+        title.textContent = event.title;
+
+        const date = document.createElement("time");
+        date.textContent = event.date;
+
+        const description = document.createElement("p");
+        description.textContent = event.description;
+
+        const remove = document.createElement("button");
+        remove.textContent = "Usuń wydarzenie";
+
+        remove.addEventListener("click", function() {
+            if (!confirm("Usunąć to wydarzenie?")) return;
+
+            const updated = getTimelineEvents();
+            updated.splice(index, 1);
+
+            localStorage.setItem(
+                "timelineEvents",
+                JSON.stringify(updated)
+            );
+
+            renderTimeline();
+        });
+
+        card.append(title, date, description, remove);
+        container.appendChild(card);
+    });
+}
+
+function addTimelineEvent() {
+    const title = document.getElementById("eventTitle").value.trim();
+    const date = document.getElementById("eventDate").value;
+    const description = document.getElementById("eventDescription").value.trim();
+
+    if (!title || !date || !description) {
+        alert("Uzupełnij wszystkie pola!");
+        return;
+    }
+
+    const events = getTimelineEvents();
+    events.push({ title, date, description });
+
+    localStorage.setItem(
+        "timelineEvents",
+        JSON.stringify(events)
+    );
+
+    document.getElementById("eventTitle").value = "";
+    document.getElementById("eventDate").value = "";
+    document.getElementById("eventDescription").value = "";
+
+    renderTimeline();
+}
+
+renderTimeline();
+
+
+/* PERSONALIZACJA */
+
+function toggleSettings() {
+    document.getElementById("settingsPanel")
+        .classList.toggle("open");
+}
+
+function saveSettings() {
+    const title = document.getElementById("titleSetting").value.trim();
+    const subtitle = document.getElementById("subtitleSetting").value.trim();
+    const theme = document.getElementById("themeSetting").value;
+
+    localStorage.setItem(
+        "siteSettings",
+        JSON.stringify({ title, subtitle, theme })
+    );
+
+    applySettings();
+    alert("Ustawienia zapisane!");
+}
+
+function applySettings() {
+    const settings = JSON.parse(
+        localStorage.getItem("siteSettings") || "{}"
+    );
+
+    const heading = document.querySelector(".intro-content h1");
+    const description = document.querySelector(".hero > p:not(.intro-small)");
+
+    if (settings.title && heading) {
+        heading.textContent = settings.title;
+    }
+
+    if (settings.subtitle && description) {
+        description.textContent = settings.subtitle;
+    }
+
+    document.body.classList.remove(
+        "theme-midnight",
+        "theme-darkred"
+    );
+
+    if (settings.theme === "midnight") {
+        document.body.classList.add("theme-midnight");
+    }
+
+    if (settings.theme === "darkred") {
+        document.body.classList.add("theme-darkred");
+    }
+
+    document.getElementById("titleSetting").value =
+        settings.title || "";
+
+    document.getElementById("subtitleSetting").value =
+        settings.subtitle || "";
+
+    document.getElementById("themeSetting").value =
+        settings.theme || "burgundy";
+}
+
+function resetSettings() {
+    localStorage.removeItem("siteSettings");
+    location.reload();
+}
+
+applySettings();
+
+
+/* PASEK POSTĘPU */
+
+function updateReadingProgress() {
+    const scrollTop = window.scrollY;
+
+    const pageHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = pageHeight > 0
+        ? (scrollTop / pageHeight) * 100
+        : 0;
+
+    document.getElementById("readingProgress").style.width =
+        progress + "%";
+}
+
+window.addEventListener("scroll", updateReadingProgress);
+window.addEventListener("resize", updateReadingProgress);
+
+
+/* POWRÓT NA GÓRĘ */
+
+const backToTopButton = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 400) {
+        backToTopButton.classList.add("visible");
+    } else {
+        backToTopButton.classList.remove("visible");
+    }
+});
+
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* ANIMOWANE CZĄSTECZKI */
+
+const particleCount = 35;
+
+for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.top = Math.random() * 100 + "vh";
+    particle.style.animationDelay = Math.random() * 4 + "s";
+
+    const size = Math.random() * 4 + 2;
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+
+    document.body.appendChild(particle);
+}
+
+
+/* POJAWIANIE SIĘ SEKCJI */
+
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(function(section) {
+    observer.observe(section);
+});
+
+updateReadingProgress();
+
+</script>
+
+</body>
+</html>
